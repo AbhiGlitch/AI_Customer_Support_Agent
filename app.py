@@ -34,7 +34,13 @@ if user_input:
             }
         )
 
+if response.status_code == 200:
+    try:
         answer = response.json()["answer"]
+    except ValueError:
+        answer = f"Invalid response from backend: {response.text[:500]}"
+else:
+    answer = f"Backend error ({response.status_code}): {response.text[:500]}"
 
     st.session_state.messages.append({
         "role": "assistant",
