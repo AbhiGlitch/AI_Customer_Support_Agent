@@ -1,5 +1,6 @@
 
 import os
+import uuid
 import streamlit as st
 import requests
 
@@ -11,6 +12,9 @@ st.write("Ask me about your orders, refunds, or support issues.")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
+
+if "thread_id" not in st.session_state:
+    st.session_state.thread_id = str(uuid.uuid4())
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
@@ -32,7 +36,7 @@ if user_input:
                 API_URL,
                 json={
                     "message": user_input,
-                    "thread_id": "customer_101"
+                    "thread_id": st.session_state.thread_id
                 },
                 timeout=60
             )

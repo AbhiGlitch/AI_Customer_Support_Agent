@@ -1,5 +1,7 @@
-from langgraph.graph import StateGraph, START, END, MessagesState
+
+from langgraph.graph import StateGraph, START, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
+from langgraph.checkpoint.memory import InMemorySaver
 
 from agent import llm_with_tools, tools
 
@@ -22,10 +24,6 @@ builder.add_conditional_edges(
 )
 
 builder.add_edge("tools", "chatbot")
-
-graph = builder.compile()
-
-from langgraph.checkpoint.memory import InMemorySaver
 
 memory = InMemorySaver()
 
