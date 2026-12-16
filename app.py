@@ -1,3 +1,4 @@
+
 import os
 import streamlit as st
 import requests
@@ -26,21 +27,26 @@ if user_input:
 
     with st.spinner("Thinking..."):
 
-        response = requests.post(
-            API_URL,
-            json={
-                "message": user_input,
-                "thread_id": "customer_101"
-            }
-        )
+        try:
+            response = requests.post(
+                API_URL,
+                json={
+                    "message": user_input,
+                    "thread_id": "customer_101"
+                },
+                timeout=60
+            )
 
-if response.status_code == 200:
-    try:
-        answer = response.json()["answer"]
-    except ValueError:
-        answer = f"Invalid response from backend: {response.text[:500]}"
-else:
-    answer = f"Backend error ({response.status_code}): {response.text[:500]}"
+            if response.status_code == 200:
+                try:
+                    answer = response.json()["answer"]
+                except ValueError:
+                    answer = f"Invalid response: {response.text[:500]}"
+            else:
+                answer = f"Backend error ({response.status_code}): {response.text[:500]}"
+
+        except requests.exceptions.RequestException as e:
+            answer = f"Could not connect to backend: {e}"
 
     st.session_state.messages.append({
         "role": "assistant",
