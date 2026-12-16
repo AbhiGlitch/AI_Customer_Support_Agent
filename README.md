@@ -1,44 +1,95 @@
 # AI Customer Support Agent
 
-An AI-powered customer support application built using Google Gemini, LangChain, LangGraph, FastAPI, and Streamlit.
+An AI-powered customer support application built using **Google Gemini, LangChain, LangGraph, FastAPI, and Streamlit**.
+
+The application uses an AI agent with tool calling to handle common customer support requests, including order tracking, refund eligibility checks, and support ticket creation.
+
+## Live Demo
+
+- **Frontend:** https://ai-customer-support-frontend-6hqi.onrender.com
+- **Backend API:** https://ai-customer-support-backend-3j21.onrender.com
+- **API Documentation:** https://ai-customer-support-backend-3j21.onrender.com/docs
+
+*Note: The first request may take some time because the free hosting service can spin down when inactive.*
 
 ## Project Overview
 
-The AI Customer Support Agent helps customers with common support requests using AI and automated tools.
+The AI Customer Support Agent understands customer messages and automatically selects the appropriate tool to complete support tasks.
 
-Users can ask questions about their orders, check refund eligibility, and create support tickets through a conversational interface.
-
-The application uses Gemini for intelligent tool selection and LangGraph to manage the agent workflow and conversation memory.
+It uses Google Gemini for intelligent tool selection and LangGraph to control the agent workflow and maintain conversation context.
 
 ## Features
 
-- **Order Tracking:** Check the delivery status of an order.
-- **Refund Eligibility:** Check whether an order is eligible for a refund.
+- **Order Tracking:** Check the delivery status of customer orders.
+- **Refund Eligibility:** Check whether an order qualifies for a refund.
 - **Support Ticket Creation:** Create support tickets for customer issues.
-- **AI Tool Calling:** Gemini selects the appropriate tool based on the user's request.
-- **Conversation Memory:** Maintains conversation context using LangGraph.
-- **FastAPI Backend:** Processes customer messages and returns AI responses.
-- **Streamlit Frontend:** Provides a simple chat interface.
+- **AI Tool Calling:** Gemini selects the appropriate tool based on the customer's request.
+- **Conversation Memory:** Maintains conversation context using LangGraph checkpointing.
+- **Unique Conversation IDs:** Keeps separate conversation histories for different chat sessions.
+- **FastAPI Backend:** Handles requests and executes the AI agent.
+- **Streamlit Frontend:** Provides a simple conversational interface.
 
 ## Technologies Used
 
-- Python
-- Google Gemini
-- LangChain
-- LangGraph
-- FastAPI
-- Streamlit
-- Requests
-- Git and GitHub
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Google Gemini | LLM and tool selection |
+| LangChain | LLM integration and tool definition |
+| LangGraph | Agent workflow and conversation memory |
+| FastAPI | Backend API |
+| Streamlit | Frontend chat interface |
+| Requests | Frontend-backend communication |
+| Git and GitHub | Version control |
+| Render | Application deployment |
 
 ## Project Architecture
 
+```text
+             Customer
+                 |
+                 v
+          Streamlit Frontend
+                 |
+                 v
+             FastAPI
+                 |
+                 v
+          LangGraph Workflow
+                 |
+                 v
+           Gemini LLM
+                 |
+          Tool Selection
+                 |
+       +---------+---------+
+       |         |         |
+       v         v         v
+    Order     Refund    Support
+    Status   Eligibility  Ticket
+       |         |         |
+       +---------+---------+
+                 |
+                 v
+           Tool Results
+                 |
+                 v
+          Gemini Response
+                 |
+                 v
+          Streamlit UI
+```
+
+## Agent Workflow
+
 1. Customer enters a message through Streamlit.
 2. Streamlit sends the message to the FastAPI backend.
-3. FastAPI passes the message to the LangGraph agent.
-4. Gemini identifies the appropriate tool.
+3. FastAPI passes the message to the LangGraph workflow.
+4. Gemini identifies whether a tool is required.
 5. LangGraph executes the selected tool.
-6. The agent returns the result to the customer through Streamlit.
+6. The tool result is returned to the AI agent.
+7. Gemini generates a response for the customer.
+8. LangGraph maintains conversation context using checkpointing.
 
 ## Available Tools
 
@@ -46,7 +97,7 @@ The application uses Gemini for intelligent tool selection and LangGraph to mana
 |---|---|
 | Order Status | Checks order delivery status |
 | Refund Eligibility | Checks refund eligibility |
-| Support Ticket | Creates a customer support ticket |
+| Support Ticket | Creates customer support tickets |
 
 ## Project Structure
 
@@ -128,7 +179,7 @@ http://127.0.0.1:8000/docs
 
 ### 8. Start Streamlit
 
-Open another terminal and run:
+Open another terminal:
 
 ```bash
 streamlit run app.py
@@ -136,26 +187,42 @@ streamlit run app.py
 
 ## Example Queries
 
-- Check the delivery status of order 101.
-- Check refund eligibility for order 102.
-- Create a support ticket for customer C101 because my order is delayed.
+```text
+Check the delivery status of order 101.
+
+Check refund eligibility for order 102.
+
+Create a support ticket for customer C101 regarding a delayed order.
+
+My name is Abhi. Remember my name.
+
+What is my name?
+```
 
 ## Testing
 
-The project includes individual Python test files for:
+The project includes test files for:
 
 - Tool functionality
 - Gemini connection
 - Agent tool selection
-- LangGraph execution
+- LangGraph workflow execution
 - Conversation memory
+
+The main features have also been tested through the deployed application.
 
 ## Sample Data and Limitations
 
-This project currently uses sample order data and in-memory support tickets. Refund eligibility follows a sample business rule. It is a portfolio prototype, not a production customer support system.
+- Uses sample order records for demonstration.
+- Refund eligibility follows a simplified sample business rule.
+- Support tickets are stored in memory and are not permanently saved.
+- Conversation memory uses `InMemorySaver`, so checkpoints are lost when the backend restarts.
+- This project is a portfolio prototype, not a production customer support system.
 
 ## Author
 
-Abhi
+**Abhi**
 
 GitHub: https://github.com/AbhiGlitch
+
+Project Repository: https://github.com/AbhiGlitch/AI_Customer_Support_Agent
